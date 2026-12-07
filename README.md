@@ -1,6 +1,6 @@
 # USCE website
 
-GitHub Pages serves the static files in `docs/` from `main`. The site has no build step or package dependencies. The homepage uses GitHub's public API to suggest a compatible download, with a regular release-page link as a fallback.
+GitHub Pages serves the static files in `docs/` from `main`. The site has no build step or package dependencies. The homepage reads the latest stable USCE release from GitHub and uses the published URLs for its download list and platform suggestion. Publishing a new latest release updates those links automatically. The regular release page remains available if the API is unreachable.
 
 - Edit About, Contact and Development in their corresponding `docs/**/index.html` files.
 - Shared navigation, colors and responsive styles are in `docs/site.css`.
