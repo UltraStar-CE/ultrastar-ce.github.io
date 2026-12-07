@@ -31,8 +31,9 @@ async function show(latest, navigator, fail = false) {
   };
   const details = {hidden: true, open: false};
   const list = {items: [], append(item) { this.items.push(item.link); }};
-  const apt = {href: 'https://github.com/UltraStar-CE/apt#installation', textContent: 'Install via PPA'};
-  const nodes = {'latest-download': button, 'all-downloads': details, 'download-list': list, 'apt-install': apt};
+  const apt = {href: 'https://github.com/UltraStar-CE/apt#installation', textContent: 'Install via APT'};
+  const nodes = {'latest-download': button, 'all-downloads': details, 'download-list': list, 'apt-install': apt,
+    'flatpak-install': {href: './flatpak/'}};
   await vm.runInNewContext(script, {
     document: {
       getElementById: id => nodes[id],
@@ -77,17 +78,18 @@ test('offers both Mac builds when the browser hides the architecture', async () 
 test('selects the appropriate Linux package when available', async () => {
   const stable = release('2026.12.1', [
     'USCE-linux-2026.12.1.AppImage', 'USCE-linux-deb-2026.12.1.deb',
-    'USCE-linux-flatpak-x86_64.flatpak', 'USCE-linux-flatpak-aarch64.flatpak',
+    'USCE-linux-flatpak-x86_64-2026.12.1.flatpak', 'USCE-linux-flatpak-aarch64.flatpak',
   ]);
   for (const [userAgent, url] of [
     ['X11; Linux x86_64', stable.assets[0].browser_download_url],
     ['X11; Ubuntu/22.04; Linux x86_64', 'https://github.com/UltraStar-CE/apt#installation'],
-    ['X11; Linux aarch64', stable.assets[3].browser_download_url],
+    ['X11; Linux aarch64', './flatpak/'],
   ]) {
     const page = await show(stable, {userAgent});
     assert.equal(page.button.href, url);
     assert.equal(page.links.length, 4);
     assert.equal(page.links[1].href, stable.assets[1].browser_download_url);
+    assert.equal(page.links[2].href, stable.assets[2].browser_download_url);
   }
 });
 
