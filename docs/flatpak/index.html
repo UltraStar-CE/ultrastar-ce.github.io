@@ -20,23 +20,26 @@
   <main class="container" id="content">
     <section class="page-intro">
       <h1>USCE Flatpak</h1>
-      <p>Install USCE for your Linux user account. Run <code>flatpak --default-arch</code> to check whether you need the x86-64 or ARM64 bundle.</p>
+      <p>Install USCE for your Linux user account and get updates through Flatpak. The repository supports x86-64 and ARM64.</p>
     </section>
     <section class="section-rule">
-      <div class="rule-heading"><h2>Install a bundle</h2></div>
+      <div class="rule-heading"><h2>Install USCE</h2></div>
       <div class="prose">
-        <p>Once stable Flatpaks are published, get your build from <a href="../">All downloads on the homepage</a> or the <a href="https://github.com/UltraStar-CE/USCE/releases/latest">latest stable release</a>.</p>
-        <p>If the release has no Flatpak attached, <a href="https://github.com/UltraStar-CE/USCE/actions/workflows/flatpak.yml">development builds</a> are available through GitHub Actions. <a href="https://github.com/UltraStar-CE/USCE/tree/main/dists/flatpak#readme">Get the test bundle instructions.</a></p>
-        <pre class="install-command"><code>flatpak install --user ./USCE-linux-flatpak-x86_64.flatpak
+        <p><a href="https://ultrastar-ce.github.io/flatpak-repo/usce.flatpakref">Open the USCE Flatpak</a> in your software center, or run:</p>
+        <pre class="install-command"><code>flatpak install --user https://ultrastar-ce.github.io/flatpak-repo/usce.flatpakref
 flatpak run io.github.ultrastar_ce.USCE</code></pre>
-        <p>Use <code>USCE-linux-flatpak-aarch64.flatpak</code> on ARM64. For a manual update, download the newer bundle and use <code>flatpak install --user --or-update</code> with its filename.</p>
+        <p>If prompted, let Flatpak add Flathub for the required runtime.</p>
       </div>
     </section>
     <section class="section-rule">
       <div class="rule-heading"><h2>Automatic updates</h2></div>
       <div class="prose">
-        <p>USCE currently distributes standalone bundles. <code>flatpak update</code> can update their runtimes, but app updates need a Flatpak repository. USCE has no public Flatpak repository yet. <a href="https://docs.flatpak.org/en/latest/single-file-bundles.html">How Flatpak bundles work</a></p>
-        <p>For automatic app updates on Ubuntu 22.04 amd64, use the signed APT repository. <a href="https://github.com/UltraStar-CE/apt#installation">Install via PPA</a></p>
+        <p>Enable automatic updates in your software center if it supports them. To check for USCE updates from the terminal, run:</p>
+        <pre class="install-command"><code>flatpak update --user io.github.ultrastar_ce.USCE</code></pre>
+        <p>If you previously installed a standalone bundle, switch it to the update repository once. This keeps your USCE settings and data:</p>
+        <pre class="install-command"><code>flatpak uninstall --user io.github.ultrastar_ce.USCE
+flatpak install --user https://ultrastar-ce.github.io/flatpak-repo/usce.flatpakref</code></pre>
+        <p>For a system-wide bundle install, use <code>--system</code> in place of <code>--user</code>.</p>
       </div>
     </section>
   </main>

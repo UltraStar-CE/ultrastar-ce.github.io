@@ -37,14 +37,16 @@
       ['mac-x86', `USCE-mac-x86-${version}.dmg`, 'macOS (Intel)'],
       ['appimage', `USCE-linux-${version}.AppImage`, 'Linux AppImage (x64)'],
       ['deb', `USCE-linux-deb-${version}.deb`, 'Ubuntu 22.04 DEB (amd64)'],
-      ['flatpak-x64', 'USCE-linux-flatpak-x86_64.flatpak', 'Linux Flatpak (x86-64)'],
-      ['flatpak-arm64', 'USCE-linux-flatpak-aarch64.flatpak', 'Linux Flatpak (ARM64)'],
+      ['flatpak-x64', `USCE-linux-flatpak-x86_64-${version}.flatpak`, 'Linux Flatpak bundle (x86-64)'],
+      ['flatpak-arm64', `USCE-linux-flatpak-aarch64-${version}.flatpak`, 'Linux Flatpak bundle (ARM64)'],
     ];
     const assets = new Map(release.assets.filter(asset => asset.state === 'uploaded')
       .map(asset => [asset.name, asset.browser_download_url]));
     return packages.flatMap(([id, name, label]) => {
-      const url = assets.get(name);
-      return url === `${releaseDownloads}/${release.tag_name}/${name}` ? [{id, label, url}] : [];
+      const candidates = id.startsWith('flatpak-') ? [name, name.replace(`-${version}.flatpak`, '.flatpak')] : [name];
+      const found = candidates.find(candidate =>
+        assets.get(candidate) === `${releaseDownloads}/${release.tag_name}/${candidate}`);
+      return found ? [{id, label, url: assets.get(found)}] : [];
     });
   }
 
@@ -103,6 +105,9 @@
         const apt = document.getElementById('apt-install');
         button.href = apt.href;
         button.textContent = apt.textContent;
+      } else if (match?.id.startsWith('flatpak-')) {
+        button.href = document.getElementById('flatpak-install').href;
+        button.textContent = 'Install Flatpak';
       } else if (match) {
         button.href = match.url;
         button.textContent = `Download ${match.label}`;
