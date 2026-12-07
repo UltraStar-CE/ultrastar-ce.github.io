@@ -99,7 +99,11 @@
       const arch = architecture(ua, os, hints);
       const match = preferredDownloads(os, arch, ua)
         .map(id => downloads.find(asset => asset.id === id)).find(Boolean);
-      if (match) {
+      if (match?.id === 'deb') {
+        const apt = document.getElementById('apt-install');
+        button.href = apt.href;
+        button.textContent = apt.textContent;
+      } else if (match) {
         button.href = match.url;
         button.textContent = `Download ${match.label}`;
       } else if (os === 'mac' && !arch && downloads.some(asset => asset.id.startsWith('mac-'))) {
