@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#101d2e">
   <link rel="icon" href="./assets/usce-mark.png">
   <link rel="stylesheet" href="./site.css">
+  <script src="./download.js" defer></script>
   <title>UltraStar Community Edition</title>
 </head>
 <body>
@@ -22,7 +23,14 @@
       <div class="hero-copy">
         <h1>UltraStar<br>Community Edition</h1>
         <p>Free, open-source karaoke for Windows, macOS and Linux. Follow the lyrics, match the notes and sing solo or with friends.</p>
-        <div class="actions"><a class="button primary" href="https://github.com/UltraStar-CE/USCE/releases/latest">Latest release</a><a class="button" href="./themes/">Browse themes</a></div>
+        <div class="actions">
+          <a class="button primary" id="latest-download" href="https://github.com/UltraStar-CE/USCE/releases/latest">Latest release</a>
+          <a class="button" href="./themes/">Browse themes</a>
+        </div>
+        <details id="all-downloads" class="downloads" hidden>
+          <summary>All downloads</summary>
+          <ul id="download-list"></ul>
+        </details>
       </div>
       <figure class="game-image">
         <img src="./assets/singing.webp" alt="Three players follow colored pitch notes and lyrics in USCE" width="1280" height="720" fetchpriority="high">
