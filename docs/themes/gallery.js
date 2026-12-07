@@ -19,6 +19,7 @@ const shortThemeNames = { WorldPartyArgon: 'WorldParty Argon', WorldPartyNeon: '
 const themeAuthors = {
   Candy: 'Tamaki',
   Clarity: 'Daniel Gruss',
+  Clean: 'Bypus',
   Classic: 'MezzoX',
   Deluxe: 'UltraStar Deluxe Team',
   Karaoke: '3Ryuusei3',
