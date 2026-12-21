@@ -79,6 +79,8 @@ test('selects the appropriate Linux package when available', async () => {
   const stable = release('2026.12.1', [
     'USCE-linux-2026.12.1.AppImage', 'USCE-linux-deb-2026.12.1.deb',
     'USCE-linux-flatpak-x86_64-2026.12.1.flatpak', 'USCE-linux-flatpak-aarch64.flatpak',
+    'USCE-linux-aarch64-2026.12.1.AppImage', 'USCE-linux-deb-arm64-2026.12.1.deb',
+    'USCE-linux-binary-amd64-2026.12.1.tar.gz', 'USCE-linux-binary-arm64-2026.12.1.tar.gz',
   ]);
   for (const [userAgent, url] of [
     ['X11; Linux x86_64', stable.assets[0].browser_download_url],
@@ -87,10 +89,12 @@ test('selects the appropriate Linux package when available', async () => {
   ]) {
     const page = await show(stable, {userAgent});
     assert.equal(page.button.href, url);
-    assert.equal(page.links.length, 4);
-    assert.equal(page.links[1].href, stable.assets[1].browser_download_url);
-    assert.equal(page.links[2].href, stable.assets[2].browser_download_url);
+    assert.deepEqual(page.links.map(link => link.href).sort(),
+      stable.assets.map(asset => asset.browser_download_url).sort());
   }
+  const arm = release('2026.12.1', ['USCE-linux-aarch64-2026.12.1.AppImage']);
+  const fallback = await show(arm, {userAgent: 'X11; Linux aarch64'});
+  assert.equal(fallback.button.href, arm.assets[0].browser_download_url);
 });
 
 test('leaves the release fallback for mobile and skips unavailable or off-site downloads', async () => {

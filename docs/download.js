@@ -36,7 +36,11 @@
       ['mac-arm', `USCE-mac-ARM-${version}.dmg`, 'macOS (Apple Silicon)'],
       ['mac-x86', `USCE-mac-x86-${version}.dmg`, 'macOS (Intel)'],
       ['appimage', `USCE-linux-${version}.AppImage`, 'Linux AppImage (x64)'],
+      ['appimage-arm64', `USCE-linux-aarch64-${version}.AppImage`, 'Linux AppImage (ARM64)'],
+      ['archive', `USCE-linux-binary-amd64-${version}.tar.gz`, 'Linux binary archive (amd64, Ubuntu 22.04)'],
+      ['archive-arm64', `USCE-linux-binary-arm64-${version}.tar.gz`, 'Linux binary archive (ARM64, Ubuntu 24.04)'],
       ['deb', `USCE-linux-deb-${version}.deb`, 'Ubuntu 22.04 DEB (amd64)'],
+      ['deb-arm64', `USCE-linux-deb-arm64-${version}.deb`, 'Ubuntu 24.04 DEB (ARM64)'],
       ['flatpak-x64', `USCE-linux-flatpak-x86_64-${version}.flatpak`, 'Linux Flatpak bundle (x86-64)'],
       ['flatpak-arm64', `USCE-linux-flatpak-aarch64-${version}.flatpak`, 'Linux Flatpak bundle (ARM64)'],
     ];
@@ -61,7 +65,7 @@
       return ['mac-x86'];
     }
     if (os === 'linux' && arch === 'arm64') {
-      return ['flatpak-arm64'];
+      return ['flatpak-arm64', 'appimage-arm64'];
     }
     if (os === 'linux' && arch === 'x64') {
       // The DEB is built for Ubuntu 22.04. A generic Ubuntu UA has no version.
