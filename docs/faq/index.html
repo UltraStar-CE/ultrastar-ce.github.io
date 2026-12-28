@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How players shape UltraStar Community Edition, how it began and why our releases follow UltraStar Deluxe.">
+  <meta name="theme-color" content="#101d2e">
+  <link rel="icon" href="../assets/usce-mark.png">
+  <link rel="stylesheet" href="../site.css">
+  <title>FAQ · UltraStar Community Edition</title>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../"><img src="../assets/usce-mark.png" alt="" width="37" height="37">USCE</a>
+      <nav aria-label="Main navigation"><a href="../">About</a><a href="../themes/">Themes</a><a href="../faq/" aria-current="page">FAQ</a><a href="../contact/">Contact</a><a href="../development/">Development</a><a class="nav-release" href="https://github.com/UltraStar-CE/USCE/releases/latest">Releases</a></nav>
+    </div>
+  </header>
+  <main class="container" id="content">
+    <section class="page-intro">
+      <h1>Frequently asked questions</h1>
+      <p>UltraStar Community Edition (USCE) builds on <a href="https://usdx.eu/">UltraStar Deluxe (USDX)</a>. Here's how players shape the game.</p>
+    </section>
+    <section class="section-rule" id="community">
+      <h2>What does "Community" mean?</h2>
+      <div class="prose">
+        <p>A feature can be worth adding even if none of the maintainers would use it. What matters most is whether it solves a problem for people who play UltraStar. Sometimes that's just a handful of singers.</p>
+        <p>People play differently, so we try to make those choices configurable. At a karaoke night you might want the next song to start automatically. At home you might want to stay on the results screen and compare scores. You can do either.</p>
+        <p><a href="https://github.com/UltraStar-CE/USCE/discussions">Tell us what you'd like to do</a> and how you play. That helps us decide what to add and what should be optional.</p>
+      </div>
+    </section>
+    <section class="section-rule" id="releases">
+      <h2>Why do you try to release just after USDX?</h2>
+      <div class="prose">
+        <p>USCE is an independently maintained fork of USDX. At the code level, we maintain our changes much like a set of patches on top of the latest USDX release. We bundle the game and our changes in one download, so you don't need to install USDX first.</p>
+        <p>When USDX releases a new version, we bring our changes over and test them together. We aim to release as soon as those checks pass so you get improvements from both projects at once.</p>
+      </div>
+    </section>
+    <section class="section-rule" id="origins">
+      <h2>How did USCE start?</h2>
+      <div class="prose">
+        <p>In December 2025, Daniel Gruss opened the <a href="https://redirect.github.com/UltraStar-Deluxe/USDX/pull/1129">USDX Beta pull request</a>. He merged open pull requests by hand, fitting as many as he could into a single build for players to try. The Beta was for testing only.</p>
+        <p>Updating the Beta kept adding references to other USDX issues and pull requests. The USDX maintainers asked us to stop generating those references. We continued the work in a separate fork.</p>
+        <p>By the end, each manual update of the Beta to the latest USDX code took about 12 hours. That's why we now automate much of the work of tracking changes, building the game and running tests.</p>
+      </div>
+    </section>
+    <section class="section-rule" id="name">
+      <h2>Why not call it a USDX mod?</h2>
+      <div class="prose">
+        <p>Calling it a "USDX mod" or "USDX patch set" could make it sound like an official USDX release. The USDX maintainers take a different approach to which changes they include, and we respect that.</p>
+        <p>We've already seen someone accidentally submit USCE changes to USDX. A distinct name helps people find the right project. If something breaks in USCE, please <a href="../contact/">report it to us</a> so we can investigate it here.</p>
+      </div>
+    </section>
+    <section class="section-rule" id="ultrastar">
+      <h2>Why build on UltraStar instead of starting from scratch?</h2>
+      <div class="prose">
+        <p>Many of us still love the way UltraStar plays. We want to keep the feel of singing along, hitting notes and chasing a high score. Hundreds of small changes can make the game work better for different groups of people while keeping those familiar mechanics.</p>
+        <p>Starting fresh gives developers room to make different choices. We're glad projects like <a href="https://github.com/brunzel/Dracanto">Dracanto</a> and <a href="https://tuneperfect.org/">Tune Perfect</a> exist too. Try them and see which game suits your group.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>UltraStar Community Edition</span>
+      <div><a href="https://github.com/UltraStar-CE/USCE">GitHub</a><a href="https://usdx.eu/">UltraStar Deluxe</a></div>
+    </div>
+  </footer>
+</body>
+</html>

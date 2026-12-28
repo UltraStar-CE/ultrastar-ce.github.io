@@ -67,7 +67,12 @@ h2 { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.2; letter-spacing: -
   .hero { padding-block: 2.9rem; }
   .page-intro { padding-top: 2.4rem; }
 }
-@media (max-width: 31rem) {
+@media (max-width: 40rem) {
   .header-inner { display: grid; gap: .6rem; }
-  .header-inner nav { gap: .45rem .85rem; font-size: .92rem; }
+  .header-inner nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: .45rem clamp(.85rem, 5vw, 2rem);
+    font-size: .92rem;
+  }
 }
