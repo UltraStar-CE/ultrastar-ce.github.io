@@ -1,6 +1,8 @@
 'use strict';
 
 const { screens, screenshots, skins = [] } = window.USCE_THEME_GALLERY;
+const description = document.querySelector('#gallery-description');
+const defaultDescription = description.textContent;
 const showSkins = new URLSearchParams(location.search).get('gallery') === 'skins';
 const entries = (showSkins ? skins : screenshots).filter(row => row.language === 'English');
 const filters = document.querySelector('#theme-filters');
@@ -55,7 +57,7 @@ function distinct(key) {
 
 if (showSkins) {
   document.querySelector('#gallery-title').textContent = 'Skins';
-  document.querySelector('#gallery-description').textContent = 'The main menu in every theme and skin.';
+  description.textContent = 'The main menu in every theme and skin.';
   document.querySelector('#screens-link').removeAttribute('aria-current');
   document.querySelector('#skins-link').setAttribute('aria-current', 'page');
   filters.classList.add('skin-filters');
@@ -120,14 +122,33 @@ function picture(row) {
   return figure;
 }
 
+function galleryLink(row, compare) {
+  const params = new URLSearchParams();
+  params.set('screen', compare ? row.screen : '');
+  if (!compare) params.set('theme', row.theme);
+  const resolution = controls.resolution?.value ?? defaults.resolution;
+  if (resolution !== defaults.resolution) params.set('resolution', resolution);
+  const name = compare ? screens[row.screen] : themeName(row.theme);
+  const link = element('a', name, 'theme-browse');
+  link.href = '?' + params;
+  link.append(element('span', compare ? 'Compare themes' : 'All screens'));
+  return link;
+}
+
 function card(row) {
   const article = element('article', '', 'theme-card');
-  article.append(
-    picture(row),
-    element('h2', showSkins ? row.latest.skin : themeName(row.theme)),
-    element('p', showSkins ? themeName(row.theme) : screens[row.screen] + ' · ' + row.latest.skin),
-  );
-  if (!showSkins) article.append(element('p', resolutionName(row.resolution)));
+  const heading = element('h2');
+  article.append(picture(row), heading);
+  if (showSkins) {
+    heading.textContent = row.latest.skin;
+    article.append(galleryLink(row, false));
+  } else {
+    const compare = controls.theme.value && !controls.screen.value;
+    heading.append(galleryLink(row, compare));
+    const label = compare ? themeName(row.theme) : screens[row.screen];
+    article.append(element('p', label + ' · ' + row.latest.skin),
+      element('p', resolutionName(row.resolution)));
+  }
   const author = skinAuthors[row.theme]?.[row.latest.skin] ?? themeAuthors[row.theme];
   if (author) article.append(element('p', 'by ' + author, 'theme-card-author'));
   return article;
@@ -137,10 +158,20 @@ function display() {
   const matches = entries.filter(row => Object.entries(controls).every(([key, control]) => {
     return !control.value || row[key] === control.value;
   }));
-  const last = Math.max(1, Math.ceil(matches.length / pageSize));
+  // Keep one theme at one resolution together. Images below the fold load lazily.
+  const overview = !showSkins && controls.theme.value && !controls.screen.value;
+  const size = overview && controls.resolution.value ? Math.max(matches.length, 1) : pageSize;
+  const last = Math.max(1, Math.ceil(matches.length / size));
+  if (!showSkins) {
+    const title = overview ? themeName(controls.theme.value) : 'Theme browser';
+    document.querySelector('#gallery-title').textContent = title;
+    description.textContent = overview
+      ? 'Open a screenshot at full size or compare the same screen across themes.'
+      : defaultDescription;
+  }
   page = Math.min(page, last);
-  const start = (page - 1) * pageSize;
-  gallery.replaceChildren(...matches.slice(start, start + pageSize).map(card));
+  const start = (page - 1) * size;
+  gallery.replaceChildren(...matches.slice(start, start + size).map(card));
   results.textContent = matches.length
     ? matches.length + (matches.length === 1 ? ' result' : ' results')
     : 'No screenshots match these filters.';
