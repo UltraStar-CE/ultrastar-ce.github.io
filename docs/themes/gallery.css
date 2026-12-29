@@ -120,6 +120,30 @@
 .theme-card a, .theme-card img {
   display: block;
 }
+.theme-card .theme-browse {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  padding-block: .25rem;
+  color: var(--gallery-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.theme-browse span {
+  color: var(--gallery-accent);
+  font-size: .88rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.theme-browse span::after {
+  content: " →";
+}
+.theme-browse:hover {
+  text-decoration: underline;
+}
 .theme-card img {
   width: 100%;
   height: auto;
